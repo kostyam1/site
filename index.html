@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Константин — мастер иллюзий и менталист</title>
+    <link rel="shortcut icon" href="media/icon.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === Общие стили === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background-color: #121212;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* === Анимация появления === */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-up.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Задержка для карточек программ */
+        .style-card:nth-child(2) { transition-delay: 0.1s; }
+        .style-card:nth-child(3) { transition-delay: 0.2s; }
+        .style-card:nth-child(4) { transition-delay: 0.3s; }
+        .style-card:nth-child(5) { transition-delay: 0.4s; }
+        .style-card:nth-child(6) { transition-delay: 0.5s; }
+
+        /* === Hero === */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #333 0%, #1a1a1a 50%, #0d0d0d 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.05) 0%, transparent 20%),
+                        radial-gradient(circle at 70% 70%, rgba(255,255,255,0.05) 0%, transparent 20%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #121212;
+            border-color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: #121212;
+        }
+
+        /* === About === */
+        .about {
+            padding: 5rem 0;
+            background: #0a0a0a;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+
+        .about-image {
+            width: 400px;
+            height: 500px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #ddd;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #9c27b0;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* === Performance === */
+        .performance {
+            padding: 5rem 0;
+            background: #0d0d0d;
+        }
+
+        .performance h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .style-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .style-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #6e45e2, #88d3ce);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .style-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .style-card li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            color: #e0e0e0;
+            line-height: 1.4;
+            padding-left: 8px;
+            position: relative;
+        }
+
+        .style-card li::before {
+            content: "✦";
+            color: #88d3ce;
+            font-weight: bold;
+            font-size: 1.1rem;
+            position: absolute;
+            left: -11px;
+            top: 0;
+        }
+
+        .style-card li:last-child {
+            margin-bottom: 0;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* === Gallery === */
+        .moments {
+            padding: 5rem 0;
+            background: #0a0a0a;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            background: #222;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+            height: 415px;
+        }
+
+        /* === Contact === */
+        .contact {
+            padding: 80px 0;
+            background-color: #0a0a0a;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .contact .subtitle {
+            margin-bottom: 40px;
+            color: #bbb;
+            font-size: 1.15rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin-bottom: 30px;
+        }
+
+        .magic-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 130px;
+            height: 140px;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+            border-radius: 16px;
+            text-decoration: none;
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(136, 211, 206, 0.3);
+        }
+
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .magic-link:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 0 15px rgba(136,211,206,0.3);
+            border-color: rgba(136,211,206,0.6);
+        }
+
+        .magic-link i {
+            font-size: 32px;
+            margin-bottom: 12px;
+            background: linear-gradient(45deg, #6e45e2, #88d3ce);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .magic-link span {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .contact-note {
+            color: #999;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* === Footer === */
+        footer {
+            background: #080808;
+            padding: 2rem 0;
+            text-align: center;
+            color: #888;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* === Responsive === */
+        @media (max-width: 992px) {
+            .about-content { flex-direction: column; text-align: center; }
+            .about-image { width: 100%; max-width: 400px; height: auto; aspect-ratio: 4 / 5; }
+            .about-text h2 { font-size: 2.2rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1rem; }
+            .cta-buttons { flex-direction: column; }
+            .styles-grid { grid-template-columns: 1fr; }
+            .style-card { padding: 1.5rem; }
+            .about, .performance, .moments { padding: 3rem 1rem; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-item { height: 180px; }
+            .gallery-item.large { grid-column: span 2; grid-row: span 1; height: 180px; }
+            .contact-links { gap: 20px; }
+            .magic-link { width: 110px; height: 120px; }
+            .magic-link i { font-size: 26px; }
+            .magic-link span { font-size: 13px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 0.9rem; }
+            .btn-primary, .btn-secondary { width: 100%; padding: 12px; }
+            .stat-value { font-size: 1.5rem; }
+            .stat-label { font-size: 0.8rem; }
+            .about-text h2, .performance h2 { font-size: 1.8rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item.large { grid-column: span 1; height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tag">Мастер иллюзий и менталист</div>
+            <h1>Фокусник Константин</h1>
+            <p>Испытайте невозможное. Иллюзия встречается с реальностью, и чудо не имеет границ.</p>
+            <div class="cta-buttons">
+                <a class="btn-primary" href="#contact">Записаться на шоу</a>
+                <a class="btn-secondary" href="#about">Посмотреть программы</a>
+            </div>
+            <div class="scroll-indicator">
+                <i class="fas fa-mouse"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- О шоу -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="media/foto1.jpg" alt="Константин выступает">
+                </div>
+                <div class="about-text">
+                    <h2>Искусство магии</h2>
+                    <p>Константин — мастер магии и ментализма с более чем 7-летним опытом. Его шоу удивляют и завораживают: от изящных карточных трюков и исчезновений до эффектных иллюзий и чтения мыслей. Каждое выступление тщательно продумано, чтобы зрители не просто наблюдали, а сами становились частью магии.</p>
+                    <p>Шоу фокусов подходит для любых событий — от детских праздников и свадеб до корпоративных вечеринок. Оно создаёт атмосферу удивления, смеха и восторга, оставляя яркие и незабываемые впечатления.</p>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div class="stat-value">7+</div>
+                            <div class="stat-label">Лет выступлений</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div class="stat-value">500+</div>
+                            <div class="stat-label">Шоу за всё время</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-trophy"></i>
+                            <div class="stat-value">7</div>
+                            <div class="stat-label">Награды</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-star"></i>
+                            <div class="stat-value">5.0</div>
+                            <div class="stat-label">Рейтинг клиентов</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Программы -->
+    <section class="performance">
+        <div class="container">
+            <h2>Программы</h2>
+            <p class="subtitle">Каждое выступление адаптируется под ваше мероприятие и аудиторию</p>
+            <div class="styles-grid">
+                <div class="style-card">
+                    <div class="icon"><i class="fas fa-birthday-cake"></i></div>
+                    <h3>Магия для Дня Рождения</h3>
+                    <p>Живое и весёлое шоу с участием именинника и гостей. Подходит даже для маленьких детей.</p>
+                    <ul>
+                        <li>Фокусы с участием именинника</li>
+                        <li>Интерактив у праздничного стола</li>
+                        <li>Трюки с шарами, конфетами и деньгами</li>
+                        <li>Финальный сюрприз-иллюзия</li>
+                    </ul>
+                    <div class="details">
+                        <span>Продолжительность: 25–30 мин</span>
+                        <span>Аудитория: 1–100+ гостей</span>
+                    </div>
+                </div>
+                <div class="style-card">
+                    <div class="icon"><i class="fas fa-ring"></i></div>
+                    <h3>Свадебная Магия</h3>
+                    <p>Элегантное и ненавязчивое шоу, подчёркивающее настроение праздника.</p>
+                    <ul>
+                        <li>Фокус с обручальными кольцами</li>
+                        <li>Микромагия за столами</li>
+                        <li>Короткая сценическая иллюзия</li>
+                    </ul>
+                    <div class="details">
+                        <span>Продолжительность: 30–45 мин</span>
+                        <span>Аудитория: 15–300+ гостей</span>
+                    </div>
+                </div>
+                <div class="style-card">
+                    <div class="icon"><i class="fas fa-snowflake"></i></div>
+                    <h3>Новогодняя Магия</h3>
+                    <p>Праздничное шоу с зимней тематикой и участием Деда Мороза или Снегурочки.</p>
+                    <ul>
+                        <li>Фокусы с подарками и игрушками</li>
+                        <li>Интерактив с детьми и взрослыми</li>
+                        <li>Новогодний трюк на сцене</li>
+                    </ul>
+                    <div class="details">
+                        <span>Продолжительность: 30–45 мин</span>
+                        <span>Аудитория: 10–400+ гостей</span>
+                    </div>
+                </div>
+                <div class="style-card">
+                    <div class="icon"><i class="fas fa-glass-whiskey"></i></div>
+                    <h3>Магия для Вечеринки</h3>
+                    <p>Динамичное шоу в формате close-up и мини-иллюзий. Идеально для тёплой компании.</p>
+                    <ul>
+                        <li>Фокусы у барной стойки</li>
+                        <li>Гости участвуют в трюках</li>
+                        <li>Карточные и денежные превращения</li>
+                    </ul>
+                    <div class="details">
+                        <span>Продолжительность: 25–35 мин</span>
+                        <span>Аудитория: 5–85+ гостей</span>
+                    </div>
+                </div>
+                <div class="style-card">
+                    <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Магия для Выпускного</h3>
+                    <p>Зрелищное, но сдержанное шоу, соответствующее атмосфере торжества.</p>
+                    <ul>
+                        <li>Сценические иллюзии с выпускниками</li>
+                        <li>Фокусы с дипломами и лентами</li>
+                        <li>Интерактив с учителями и родителями</li>
+                    </ul>
+                    <div class="details">
+                        <span>Продолжительность: 45–60 мин</span>
+                        <span>Аудитория: 20–800+ гостей</span>
+                    </div>
+                </div>
+                <div class="style-card">
+                    <div class="icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Магия для Корпоратива</h3>
+                    <p>Профессиональное шоу без излишеств — только качественные трюки и вовлечение.</p>
+                    <ul>
+                        <li>Close-up фокусы в перерывах</li>
+                        <li>Сценическая часть с иллюзиями</li>
+                        <li>Интеграция корпоративных атрибутов</li>
+                    </ul>
+                    <div class="details">
+                        <span>Продолжительность: 45–60 мин</span>
+                        <span>Аудитория: 30–500+ гостей</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="moments">
+        <div class="container">
+            <h2>Моменты удивления</h2>
+            <p class="subtitle">Фрагменты выступлений</p>
+            <div class="gallery-grid">
+                <div class="gallery-item large">
+                    <img src="media/stok5.jpg" alt="Момент магии">
+                </div>
+                <div class="gallery-item">
+                    <img src="media/stok2.jpg" alt="Момент магии">
+                </div>
+                <div class="gallery-item">
+                    <img src="media/stok3.jpg" alt="Момент магии">
+                </div>
+                <div class="gallery-item">
+                    <img src="media/stok1.jpg" alt="Момент магии">
+                </div>
+                <div class="gallery-item">
+                    <img src="media/stok7.jpg" alt="Момент магии">
+                </div>
+                <div class="gallery-item">
+                    <img src="media/stok4.jpg" alt="Момент магии">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Записаться на шоу</h2>
+            <p class="subtitle">Напишите мне — отвечу на все ваши вопросы!</p>
+            <div class="contact-links">
+                <a href="https://vk.com/orsk_magic" target="_blank" rel="noopener" class="magic-link">
+                    <i class="fab fa-vk"></i>
+                    <span>ВКонтакте</span>
+                </a>
+                <a href="https://t.me/magic_Orsk" target="_blank" rel="noopener" class="magic-link">
+                    <i class="fab fa-telegram"></i>
+                    <span>Telegram</span>
+                </a>
+                <a href="https://wa.me/79619242691" target="_blank" rel="noopener" class="magic-link">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+            <p class="contact-note">* Укажите дату, тип мероприятия и количество гостей — подготовлю индивидуальное предложение!</p>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Константин — мастер иллюзий и менталист. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Анимации при скролле -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const animatedElements = [
+            ...document.querySelectorAll('.style-card'),
+            document.querySelector('.about .about-content'),
+            document.querySelector('.performance h2'),
+            document.querySelector('.performance .subtitle'),
+            document.querySelector('.moments h2'),
+            document.querySelector('.moments .subtitle'),
+            document.querySelector('.contact h2'),
+            document.querySelector('.contact .subtitle'),
+            document.querySelector('.contact .contact-links'),
+            document.querySelector('.contact .contact-note')
+        ].filter(el => el !== null);
+
+        // Убедимся, что у всех элементов есть класс для анимации
+        animatedElements.forEach(el => {
+            el.classList.add('fade-up');
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Виден — запускаем анимацию
+                    entry.target.classList.add('animate');
+                } else {
+                    // Не виден — сбрасываем анимацию (чтобы повторить при возврате)
+                    entry.target.classList.remove('animate');
+                }
+            });
+        }, {
+            threshold: 0.15, // срабатывает, когда 15% элемента видно
+            rootMargin: '0px' // без смещения
+        });
+
+        animatedElements.forEach(el => {
+            observer.observe(el);
+        });
+    });
+    </script>
+</body>
+</html>
